@@ -1,0 +1,155 @@
+/* Deric FX (16 Dec 2026, built by Dropix as our "example setter": everything we can do with motion, in one place).
+   Loaded on every page after each page's own styles. Same colours and font as before; only feel and motion are new.
+   Everything that moves stops for people who ask for less motion (prefers-reduced-motion). */
+
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-soft: cubic-bezier(.4, 0, .6, 1);
+  --mx: 50vw; --my: 30vh;
+}
+
+/* ── A soft light that follows the pointer across the whole page ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(46, 204, 90, .07), transparent 60%);
+  transition: opacity .4s;
+}
+body > * { position: relative; z-index: 1; }
+body > nav { position: fixed; z-index: 100; }
+#ccanvas, #toast { z-index: 10000 !important; }
+
+/* ── Scroll progress: a thin green line under the nav ── */
+.fx-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 101;
+  background: linear-gradient(90deg, var(--accent), #8ff0b0);
+  transform: scaleX(var(--p, 0)); transform-origin: left;
+  pointer-events: none;
+}
+
+/* ── Hero: a living field of green points that leans away from the pointer ── */
+.fx-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+.fx-field.on { opacity: 1; }
+.hero > .pill, .hero > .hero-h1, .hero > .hero-p, .hero > .hero-btns { position: relative; z-index: 2; }
+.hero > .scroll-hint { z-index: 2; }
+
+/* Headline letters arrive one by one, out of a soft blur */
+.fx-split .fx-ch { display: inline-block; white-space: pre; }
+.fx-split .fx-word { display: inline-block; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .fx-split .fx-ch { opacity: 0; transform: translateY(.45em) rotate(4deg); filter: blur(8px); animation: fx-ch .9s var(--ease-out) forwards; animation-delay: calc(var(--i) * 28ms + 120ms); }
+  @keyframes fx-ch { to { opacity: 1; transform: none; filter: blur(0); } }
+  .hero-h1 { animation: none !important; }
+}
+/* "double." gets a slow light sweep across it */
+.hero-h1 .em {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent) 40%, #b8ffd0 50%, var(--accent) 60%, var(--accent) 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-h1 .em { animation: fx-sweep 5s var(--ease-soft) 1.6s infinite; }
+  @keyframes fx-sweep { 0% { background-position: 100% 0; } 60%, 100% { background-position: -50% 0; } }
+  /* when the headline is split, the shining word needs both: arrive first, then shine */
+  .hero-h1.fx-split .em.fx-ch { animation: fx-ch .9s var(--ease-out) calc(var(--i) * 28ms + 120ms) forwards, fx-sweep 5s var(--ease-soft) 1.6s infinite; }
+}
+
+/* ── Buttons: they lean toward the pointer (magnetic), press down, and ripple where you tap ── */
+.btn-fill, .btn-line, .nav-btn, .form-wrap .btn-fill { position: relative; overflow: hidden; transform: translate(var(--tx, 0), var(--ty, 0)); transition: transform .35s var(--ease-out), box-shadow .3s var(--ease-out), filter .2s, border-color .2s, color .2s !important; will-change: transform; }
+.btn-fill:active, .btn-line:active, .nav-btn:active { transform: translate(var(--tx, 0), var(--ty, 0)) scale(.96) !important; transition-duration: .08s !important; }
+.fx-ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .45); transform: scale(0); pointer-events: none; animation: fx-ripple .6s var(--ease-out) forwards; }
+@keyframes fx-ripple { to { transform: scale(1); opacity: 0; } }
+
+/* ── Sections reveal by wiping up from a clean edge ── */
+@media (prefers-reduced-motion: no-preference) {
+  .fx-reveal { opacity: 0; transform: translateY(28px); clip-path: inset(12% 0 0 0 round 12px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), clip-path 1s var(--ease-out); transition-delay: var(--rd, 0ms); }
+  .fx-reveal.fx-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 0); }
+}
+
+/* ── Steps: the line between the numbers fills with green as you scroll past ── */
+.step-ln { position: relative; overflow: hidden; }
+.step-ln::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--accent), rgba(46, 204, 90, .2)); transform: scaleY(var(--fill, 0)); transform-origin: top; }
+.step-n { transition: background-color .4s var(--ease-soft), color .4s var(--ease-soft), box-shadow .4s var(--ease-soft); }
+.step.fx-lit .step-n { background: var(--accent); color: #000; box-shadow: 0 0 0 6px rgba(46, 204, 90, .12); }
+
+/* ── Cards tilt in 3D toward the pointer, with a light that follows it and a glowing edge ── */
+.why-card, .pay-card, .slider-card { transform-style: preserve-3d; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0)); transition: transform .5s var(--ease-out), border-color .3s; }
+.why-card::after, .pay-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(360px circle at var(--cx, 50%) var(--cy, 50%), rgba(46, 204, 90, .14), transparent 55%);
+}
+.why-card:hover::after, .pay-card:hover::after { opacity: 1; }
+.why-card:hover, .pay-card:hover { --lift: -4px; border-color: rgba(46, 204, 90, .35); }
+.why-card, .pay-card { position: relative; }
+
+/* The 100% card has a slowly turning green edge */
+.pay-card.best { isolation: isolate; }
+.pay-card.best::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; z-index: -1; padding: 1px;
+  background: conic-gradient(from var(--ang, 0deg), transparent 0 60%, var(--accent) 75%, #b8ffd0 80%, transparent 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@media (prefers-reduced-motion: no-preference) { .pay-card.best::before { animation: fx-turn 4s linear infinite; } @keyframes fx-turn { to { --ang: 360deg; } } }
+
+/* Money numbers roll like an odometer */
+.pay-num, .slider-num { font-variant-numeric: tabular-nums; }
+.fx-bump { animation: fx-bump .35s var(--ease-out); }
+@keyframes fx-bump { 30% { transform: scale(1.06); color: #b8ffd0; } }
+
+/* The slider thumb gets a real handle feel */
+.money-range { accent-color: var(--accent); cursor: grab; }
+.money-range:active { cursor: grabbing; }
+
+/* ── The phone floats, tilts with the pointer, and has a real frame ── */
+.phone { transform: perspective(1100px) rotateX(var(--rx, 6deg)) rotateY(var(--ry, -10deg)); transition: transform .8s var(--ease-out); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(46, 204, 90, .15), inset 0 0 0 6px #0a160d; }
+@media (prefers-reduced-motion: no-preference) {
+  .phone-wrap { animation: fx-float 6s ease-in-out infinite; }
+  @keyframes fx-float { 50% { transform: translateY(-12px); } }
+}
+
+/* ── A ticker of the goals people set, between sections ── */
+.fx-ticker { overflow: hidden; padding: 22px 0; border-block: 1px solid var(--border); background: rgba(7, 15, 9, .6); -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.fx-track { display: flex; gap: 48px; width: max-content; font-size: clamp(20px, 2.4vw, 30px); font-weight: 800; letter-spacing: -.5px; color: var(--muted); white-space: nowrap; }
+.fx-track span { display: inline-flex; align-items: center; gap: 48px; }
+.fx-track b { color: var(--white); font-weight: 800; }
+.fx-track i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); transform: rotate(45deg); display: inline-block; }
+@media (prefers-reduced-motion: no-preference) { .fx-track { animation: fx-tick 38s linear infinite; } .fx-ticker:hover .fx-track { animation-play-state: paused; } @keyframes fx-tick { to { transform: translateX(-50%); } } }
+
+/* ── Icons drawn in the brand colour (they replace the emoji) ── */
+.fx-ico { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.why-ico { display: grid; place-items: center; }
+.ph-ico .fx-ico { width: 18px; height: 18px; }
+.best-badge .fx-ico { width: 13px; height: 13px; stroke: currentColor; vertical-align: -2px; margin-right: 4px; }
+
+/* ── Pointer: a small dot with a lagging ring (desktop with a mouse only) ── */
+.fx-cursor, .fx-ring { position: fixed; top: 0; left: 0; z-index: 10001; pointer-events: none; border-radius: 50%; mix-blend-mode: difference; }
+.fx-cursor { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #b8ffd0; }
+.fx-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid rgba(184, 255, 208, .7); transition: width .25s var(--ease-out), height .25s var(--ease-out), margin .25s var(--ease-out), background-color .25s; }
+.fx-ring.fx-hot { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: rgba(46, 204, 90, .12); }
+@media (hover: none), (prefers-reduced-motion: reduce) { .fx-cursor, .fx-ring { display: none; } }
+
+/* ── Page to page: a calm cross-fade with a small rise; the nav holds still ── */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  nav { view-transition-name: fx-nav; }
+  ::view-transition-group(fx-nav) { animation: none; }
+  ::view-transition-old(root) { animation: fx-out .2s var(--ease-soft) both; }
+  ::view-transition-new(root) { animation: fx-in .5s var(--ease-out) both; }
+  @keyframes fx-out { to { opacity: 0; transform: scale(.985); } }
+  @keyframes fx-in { from { opacity: 0; transform: translateY(14px); } }
+}
+
+/* Phones: bigger taps for the footer links */
+@media (max-width: 760px) { .foot-links a { display: inline-block; padding: 10px 4px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .why-card, .pay-card, .slider-card, .phone { transform: none !important; }
+  .btn-fill, .btn-line, .nav-btn { transform: none !important; }
+  body::before { display: none; }
+}
+
+/* FAQ: an open answer could be cut off at 300px on small phones; give it room */
+.faq-item.open .faq-a { max-height: 1000px; }
+
+/* 17 Dec: the mouse-wheel 'scroll' cue means nothing on touch screens */
+@media (hover: none) { .scroll-hint { display: none; } }

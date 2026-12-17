@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy - Deric</title>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -85,13 +87,23 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
 }
 .foot-credit{font-size:12px;color:var(--muted);margin-top:6px;}.foot-credit a{color:var(--text);text-decoration:none;font-weight:600;display:inline-block;padding:6px 0 1px;border-bottom:1px solid rgba(46,204,90,.45);transition:color .2s,border-color .2s;}.foot-credit a:hover{color:var(--accent);border-color:var(--accent);}
 </style>
+<meta name="description" content="How Deric collects, uses and protects your information, including waitlist emails and task proof.">
+<link rel="canonical" href="https://getderic.com/privacy">
+<meta property="og:title" content="Privacy Policy - Deric">
+<meta property="og:description" content="How Deric collects, uses and protects your information, including waitlist emails and task proof.">
+<meta property="og:url" content="https://getderic.com/privacy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deric">
+<meta property="og:image" content="https://getderic.com/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/fx.css?v=2">
 </head>
 <body>
 
 <!-- ─── NAV ─── -->
 <nav>
   <a href="/" class="nav-brand">
-    <div id="logo-wrap"><img src="/logo.png" alt="Deric logo"></div>
+    <div id="logo-wrap"><img src="/logo-96.png" width="44" height="44" alt=""></div>
     <span class="nav-name">Deric</span>
   </a>
   <div class="nav-links" id="nav-links">
@@ -102,7 +114,7 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
     <a href="/terms" class="nav-link">Terms</a>
   </div>
   <div class="nav-right">
-    <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <button class="nav-toggle" onclick="this.setAttribute('aria-expanded',document.getElementById('nav-links').classList.toggle('open'))" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">&#9776;</button>
     <a href="/#waitlist" class="nav-btn">Join Waitlist</a>
   </div>
 </nav>
@@ -223,13 +235,6 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
   <p class="foot-credit">Site crafted in Melbourne by <a href="https://dropix.com.au/?utm_source=getderic.com&amp;utm_medium=referral&amp;utm_campaign=client_credit" title="Dropix: websites for local businesses">Dropix</a></p>
 </footer>
 
-<!-- ─── COOKIE BANNER ─── -->
-<div id="cookie-banner" class="hidden">
-  <p>This site uses cookies to improve your experience.</p>
-  <button onclick="acceptCookies()">Accept</button>
-  <button class="cookie-decline" onclick="declineCookies()">Decline</button>
-</div>
-
 <script>
 /* ── SCROLL REVEAL ── */
 const io = new IntersectionObserver(entries => {
@@ -251,11 +256,8 @@ function declineCookies() {
   localStorage.setItem('cookie-consent', 'declined');
   document.getElementById('cookie-banner').classList.add('hidden');
 }
-(function() {
-  if (!localStorage.getItem('cookie-consent')) {
-    document.getElementById('cookie-banner').classList.remove('hidden');
-  }
-})();
+
 </script>
+<script src="/fx.js?v=2" defer></script>
 </body>
 </html>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAQ - Deric</title>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -111,16 +113,27 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
 }
 .foot-credit{font-size:12px;color:var(--muted);margin-top:6px;}.foot-credit a{color:var(--text);text-decoration:none;font-weight:600;display:inline-block;padding:6px 0 1px;border-bottom:1px solid rgba(46,204,90,.45);transition:color .2s,border-color .2s;}.foot-credit a:hover{color:var(--accent);border-color:var(--accent);}
 </style>
+<meta name="description" content="Answers about Deric: what it costs, how proof and payouts work, when it launches and how to join the waitlist.">
+<link rel="canonical" href="https://getderic.com/faq">
+<meta property="og:title" content="FAQ - Deric">
+<meta property="og:description" content="Answers about Deric: what it costs, how proof and payouts work, when it launches and how to join the waitlist.">
+<meta property="og:url" content="https://getderic.com/faq">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deric">
+<meta property="og:image" content="https://getderic.com/logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Deric?", "acceptedAnswer": {"@type": "Answer", "text": "Deric is a self-improvement app that pays you to follow through on your goals. You choose a monthly subscription ($5 to $100), receive personalized daily tasks around fitness, sleep, hydration, and mindfulness, and earn money based on your completion rate. Complete everything and you get double your money back."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "You choose your own commitment between $5 and $100 per month. The higher your commitment, the bigger your potential payout. You can change your subscription amount at any time before a new billing cycle starts."}}, {"@type": "Question", "name": "When does Deric launch?", "acceptedAnswer": {"@type": "Answer", "text": "Deric is currently in development. Join the waitlist to be the first to know when we launch. Early sign-ups will get priority access and exclusive launch perks."}}, {"@type": "Question", "name": "Where does the 2x payout money come from?", "acceptedAnswer": {"@type": "Answer", "text": "All subscriptions go into a shared reward pool. Users who don't complete their tasks forfeit their subscription, and those funds are redistributed to users who follow through. Brand partnerships and sponsors also contribute to the pool, making bigger rewards possible."}}, {"@type": "Question", "name": "What if I only complete some tasks?", "acceptedAnswer": {"@type": "Answer", "text": "You still earn based on how much you complete. For example, on a $50 subscription, 50% completion earns you around $20, and 75% completion earns you around $35. The real rewards kick in when you push past 95%, and completing 100% gets you double your money back."}}, {"@type": "Question", "name": "How do I receive my payout?", "acceptedAnswer": {"@type": "Answer", "text": "Payouts are available through multiple channels: PayPal cash transfers, gift cards, gym passes, and grocery credits. You choose how you want to receive your earnings at the end of each month."}}, {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can cancel anytime before your next billing cycle. Your current month's subscription and tasks remain active until the end of the cycle. Any earnings from the current period are still paid out based on your completion rate."}}, {"@type": "Question", "name": "What kind of tasks will I get?", "acceptedAnswer": {"@type": "Answer", "text": "Tasks are personalized to your chosen goals. They range across fitness (workouts, steps, stretching), nutrition (healthy meals, water intake), sleep (consistent bedtimes, screen-free evenings), and mindfulness (meditation, journaling, breathing exercises). Every day brings a fresh set tailored to you."}}, {"@type": "Question", "name": "How do I prove I completed a task?", "acceptedAnswer": {"@type": "Answer", "text": "Submit a photo or short video through the app. Our AI verification system checks that the content matches the assigned task, validates the timestamp and metadata, and confirms the submission is authentic and real-time."}}, {"@type": "Question", "name": "How do you prevent cheating?", "acceptedAnswer": {"@type": "Answer", "text": "We use a multi-layer verification system: AI image analysis checks content accuracy, timestamp and metadata validation prevents recycled photos, community review handles borderline cases, and automated fraud detection flags suspicious patterns for manual review."}}, {"@type": "Question", "name": "What if my submission is rejected unfairly?", "acceptedAnswer": {"@type": "Answer", "text": "We have an appeals process. If your submission is rejected and you believe it was valid, you can submit an appeal through the app. A human reviewer will examine your case and make a final decision. We are committed to fairness."}}, {"@type": "Question", "name": "Are my photos stored?", "acceptedAnswer": {"@type": "Answer", "text": "Photos and videos are stored securely for verification purposes during your active subscription. After your account is closed, all media is permanently deleted within 90 days. We never sell or share your photos with third parties for marketing or advertising."}}, {"@type": "Question", "name": "Is my payment info safe?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely. We use industry-standard encryption and process all payments through trusted third-party processors. Deric never stores your full credit card number or banking details on our servers. For more details, see our Privacy Policy."}}]}</script>
+<link rel="stylesheet" href="/fx.css?v=2">
 </head>
 <body>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <canvas id="ccanvas"></canvas>
 
 <!-- ─── NAV ─── -->
 <nav>
   <a href="/" class="nav-brand">
-    <div id="logo-wrap"><img src="/logo.png" alt="Deric logo"></div>
+    <div id="logo-wrap"><img src="/logo-96.png" width="44" height="44" alt=""></div>
     <span class="nav-name">Deric</span>
   </a>
   <div class="nav-links" id="nav-links">
@@ -131,7 +144,7 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
     <a href="/terms" class="nav-link">Terms</a>
   </div>
   <div class="nav-right">
-    <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <button class="nav-toggle" onclick="this.setAttribute('aria-expanded',document.getElementById('nav-links').classList.toggle('open'))" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">&#9776;</button>
     <a href="/#waitlist" class="nav-btn">Join Waitlist</a>
   </div>
 </nav>
@@ -325,13 +338,6 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
   <p class="foot-credit">Site crafted in Melbourne by <a href="https://dropix.com.au/?utm_source=getderic.com&amp;utm_medium=referral&amp;utm_campaign=client_credit" title="Dropix: websites for local businesses">Dropix</a></p>
 </footer>
 
-<!-- ─── COOKIE BANNER ─── -->
-<div id="cookie-banner" class="hidden">
-  <p>This site uses cookies to improve your experience.</p>
-  <button onclick="acceptCookies()">Accept</button>
-  <button class="cookie-decline" onclick="declineCookies()">Decline</button>
-</div>
-
 <script>
 /* ── FAQ ACCORDION ── */
 function toggleFaq(el) {
@@ -413,11 +419,8 @@ function declineCookies() {
   localStorage.setItem('cookie-consent', 'declined');
   document.getElementById('cookie-banner').classList.add('hidden');
 }
-(function() {
-  if (!localStorage.getItem('cookie-consent')) {
-    document.getElementById('cookie-banner').classList.remove('hidden');
-  }
-})();
+
 </script>
+<script src="/fx.js?v=2" defer></script>
 </body>
 </html>

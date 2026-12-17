@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="description" content="Deric is the self-improvement app that pays you to show up. Subscribe, complete your goals, and earn real money back.">
-<meta property="og:title" content="Deric - Do. Earn. Double.">
-<meta property="og:description" content="The app that pays you to follow through on your goals.">
-<meta property="og:url" content="https://getderic.com">
+<meta name="description" content="Deric is a goals app, coming soon, that pays you back for following through: pick $5 to $100 a month, prove your daily tasks, earn up to double back.">
+<meta property="og:title" content="Deric: the goals app that pays you back">
+<meta property="og:description" content="Do your daily goals, prove them, earn up to double your money back. Join the waitlist.">
+<meta property="og:url" content="https://getderic.com/">
 <meta name="robots" content="index, follow">
 <meta name="format-detection" content="telephone=no">
-<title>Deric — Do. Earn. Double.</title>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
+<title>Deric: the goals app that pays you back</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -391,6 +393,7 @@ footer {
 .foot-links a:hover{color:var(--accent);}
 
 @media(max-width:600px){
+  .hero{min-height:auto;padding:120px 24px 64px;} /* 17 Dec: no empty screen under the buttons on phones */
   nav{padding:14px 16px;}
   footer{padding:20px 16px;}
   .slider-card{padding:22px 16px;}
@@ -403,18 +406,26 @@ footer {
   .nav-toggle{display:block;}
   .foot-links{gap:12px;}
 }
+.ph-note{text-align:center;font-size:12px;color:var(--muted);margin-top:20px;}
 .foot-credit{font-size:12px;color:var(--muted);margin-top:6px;}.foot-credit a{color:var(--text);text-decoration:none;font-weight:600;display:inline-block;padding:6px 0 1px;border-bottom:1px solid rgba(46,204,90,.45);transition:color .2s,border-color .2s;}.foot-credit a:hover{color:var(--accent);border-color:var(--accent);}
 </style>
+<link rel="canonical" href="https://getderic.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deric">
+<meta property="og:image" content="https://getderic.com/logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://getderic.com/#site", "url": "https://getderic.com/", "name": "Deric", "description": "Deric is a goals app, coming soon, that pays you back for following through: pick $5 to $100 a month, prove your daily tasks, earn up to double back."}, {"@type": "Organization", "@id": "https://getderic.com/#org", "name": "Deric", "url": "https://getderic.com/", "logo": "https://getderic.com/logo.png"}]}</script>
+<link rel="stylesheet" href="/fx.css?v=2">
 </head>
 <body>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <canvas id="ccanvas"></canvas>
 
 <!-- ─── NAV ─── -->
 <nav>
   <a href="/" class="nav-brand">
-    <div id="logo-wrap"><img src="/logo.png" alt="Deric logo"></div>
+    <div id="logo-wrap"><img src="/logo-96.png" width="44" height="44" alt=""></div>
     <span class="nav-name">Deric</span>
   </a>
   <div class="nav-links" id="nav-links">
@@ -425,8 +436,8 @@ footer {
     <a href="/terms" class="nav-link">Terms</a>
   </div>
   <div class="nav-right">
-    <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
-    <button class="nav-btn" onclick="document.querySelector('.cta-sec').scrollIntoView({behavior:'smooth'})">Join Waitlist</button>
+    <button class="nav-toggle" onclick="this.setAttribute('aria-expanded',document.getElementById('nav-links').classList.toggle('open'))" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">&#9776;</button>
+    <button class="nav-btn" onclick="fxScrollTo('.cta-sec')">Join Waitlist</button>
   </div>
 </nav>
 
@@ -435,9 +446,9 @@ footer {
   <div class="hero-orb"></div>
   <div class="pill"><div class="pill-dot"></div><span>Now accepting early sign-ups</span></div>
   <h1 class="hero-h1">Do tasks.<br>Earn <span class="em">double.</span></h1>
-  <p class="hero-p">Deric is the self-improvement app that <strong>pays you to show up.</strong> Subscribe, complete your goals, and get <strong>2× your money back.</strong></p>
+  <p class="hero-p">Deric is a self-improvement app, coming soon, that <strong>pays you to show up.</strong> Put in a monthly amount, finish your daily goals, and earn up to <strong>2× your money back.</strong></p>
   <div class="hero-btns">
-    <button class="btn-fill" onclick="document.querySelector('.cta-sec').scrollIntoView({behavior:'smooth'})">Get Early Access</button>
+    <button class="btn-fill" onclick="fxScrollTo('.cta-sec')">Get Early Access</button>
     <a href="/how-it-works" class="btn-line" style="text-decoration:none;display:inline-flex;align-items:center;">How it works ↓</a>
   </div>
   <div class="scroll-hint">
@@ -446,11 +457,12 @@ footer {
   </div>
 </section>
 
+<div class="fx-ticker" aria-hidden="true"><div class="fx-track"><span><b>Run 5K</b><i></i><b>Drink 8 glasses</b><i></i><b>Sleep 8 hours</b><i></i><b>Read 20 pages</b><i></i><b>10 minutes of quiet</b><i></i><b>Cook at home</b><i></i><b>Walk 10,000 steps</b><i></i><b>Stretch for 15</b><i></i></span><span><b>Run 5K</b><i></i><b>Drink 8 glasses</b><i></i><b>Sleep 8 hours</b><i></i><b>Read 20 pages</b><i></i><b>10 minutes of quiet</b><i></i><b>Cook at home</b><i></i><b>Walk 10,000 steps</b><i></i><b>Stretch for 15</b><i></i></span></div></div>
 <!-- ─── HOW IT WORKS ─── -->
 <section id="how">
   <p class="tag">How it works</p>
   <h2>Three steps. Real rewards.</h2>
-  <p class="sub">No gimmicks, no hidden catches. Just a system that pays you to actually follow through.</p>
+  <p class="sub">For anyone who sets goals and doesn't stick to them. Deric puts your own money behind your follow-through.</p>
 
   <div class="steps">
     <div class="step" data-d="0">
@@ -471,7 +483,7 @@ footer {
       <div class="step-col"><div class="step-n">3</div><div class="step-ln"></div></div>
       <div class="step-body">
         <div class="step-h">Complete tasks. Get paid.</div>
-        <p class="step-p">Upload photo or video proof. AI verifies it. Hit 100% and earn <strong style="color:var(--accent)">2× what you paid.</strong> Partial completion? Still paid proportionally.</p>
+        <p class="step-p">Upload photo or video proof. AI verifies it. Hit 100% and earn <strong style="color:var(--accent)">2× what you paid.</strong> Partial completion? You still earn some back.</p>
       </div>
     </div>
   </div>
@@ -486,7 +498,7 @@ footer {
   <div class="slider-card">
     <div class="slider-tag">Monthly subscription</div>
     <div class="slider-num" id="sval">$25 <span>/ month</span></div>
-    <input type="range" class="money-range" id="mslider" min="5" max="100" value="25" step="5" oninput="updateMoney(this.value)">
+    <input type="range" class="money-range" id="mslider" aria-label="Monthly subscription amount" min="5" max="100" value="25" step="5" oninput="updateMoney(this.value)">
     <div class="range-ends"><span>$5</span><span>$100</span></div>
   </div>
 
@@ -505,14 +517,14 @@ footer {
       <div class="pay-pct">100% done</div>
       <div class="pay-num" id="pa100">$50.00</div>
       <div class="pay-lbl">earned back</div>
-      <div class="best-badge">🏆 DOUBLE</div>
+      <div class="best-badge"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6"/></svg>DOUBLE</div>
     </div>
   </div>
 </section>
 
 <!-- ─── PHONE DEMO ─── -->
 <section>
-  <p class="tag">Inside the app</p>
+  <p class="tag">A look inside</p>
   <h2>Your progress. Your proof. Your pay.</h2>
   <p class="sub">Complete tasks, upload evidence, watch your balance grow in real time.</p>
   <div class="phone-wrap">
@@ -522,12 +534,13 @@ footer {
       <div class="ph-sub">points earned today</div>
       <div class="ph-bar-hdr"><span>Monthly goal</span><span id="ph-pct">0%</span></div>
       <div class="ph-bar"><div class="ph-fill" id="ph-fill"></div></div>
-      <div class="ph-row"><div class="ph-ico">🏃</div><div class="ph-txt">Morning Run 5K</div><div class="ph-chk">✓</div></div>
-      <div class="ph-row"><div class="ph-ico">🥗</div><div class="ph-txt">Healthy Meal</div><div class="ph-chk" id="ph2" style="display:none">✓</div><div class="ph-ring" id="ph2r"></div></div>
-      <div class="ph-row"><div class="ph-ico">💧</div><div class="ph-txt">8 Glasses Water</div><div class="ph-ring"></div></div>
-      <div class="ph-row"><div class="ph-ico">😴</div><div class="ph-txt">8 Hours Sleep</div><div class="ph-ring"></div></div>
+      <div class="ph-row"><div class="ph-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="5" r="2"/><path d="M8 21l3-6 3 2v4"/><path d="M6 12l3-3 4 1 2 3 3 1"/></svg></div><div class="ph-txt">Morning Run 5K</div><div class="ph-chk">✓</div></div>
+      <div class="ph-row"><div class="ph-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 8c0-2 1-3 3-3M13 8c0-1.5 1-2.5 2.5-2.5"/></svg></div><div class="ph-txt">Healthy Meal</div><div class="ph-chk" id="ph2" style="display:none">✓</div><div class="ph-ring" id="ph2r"></div></div>
+      <div class="ph-row"><div class="ph-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.5-6.5 6-11z"/></svg></div><div class="ph-txt">8 Glasses Water</div><div class="ph-ring"></div></div>
+      <div class="ph-row"><div class="ph-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div><div class="ph-txt">8 Hours Sleep</div><div class="ph-ring"></div></div>
     </div>
   </div>
+  <p class="ph-note">An early design. The app is still being built.</p>
 </section>
 
 <!-- ─── WHY ─── -->
@@ -536,12 +549,12 @@ footer {
   <h2>Finally, accountability with a paycheck.</h2>
   <p class="sub">Every other app sends you reminders. Deric sends you money.</p>
   <div class="why-grid">
-    <div class="why-card" data-d="0"><div class="why-ico">🎯</div><div class="why-h">Real skin in the game</div><p class="why-p">When your money is on the line, you actually show up. Your commitment turns intentions into action.</p></div>
-    <div class="why-card" data-d="80"><div class="why-ico">📸</div><div class="why-h">Proof, not promises</div><p class="why-p">No self-reporting. Upload a photo or video. Our AI verifies every task so the system stays fair.</p></div>
-    <div class="why-card" data-d="160"><div class="why-ico">📈</div><div class="why-h">Earn as you go</div><p class="why-p">The more tasks you complete, the more you earn. Push past 95% and you start making more than you paid in.</p></div>
-    <div class="why-card" data-d="240"><div class="why-ico">👥</div><div class="why-h">Squad accountability</div><p class="why-p">Add friends and family. Compete on leaderboards. Fun pressure that actually works.</p></div>
-    <div class="why-card" data-d="320"><div class="why-ico">🧘</div><div class="why-h">Goals that matter</div><p class="why-p">Sleep, fitness, water, mindfulness. Tasks are tailored to your specific goals — not generic templates.</p></div>
-    <div class="why-card" data-d="400"><div class="why-ico">💸</div><div class="why-h">Real cash rewards</div><p class="why-p">PayPal cash, gift cards, gym passes, groceries. Points convert to things you actually want.</p></div>
+    <div class="why-card" data-d="0"><div class="why-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div><div class="why-h">Real skin in the game</div><p class="why-p">When your money is on the line, you actually show up. Your commitment turns intentions into action.</p></div>
+    <div class="why-card" data-d="80"><div class="why-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><div class="why-h">Proof, not promises</div><p class="why-p">No self-reporting. Upload a photo or video. AI checks every task so the system stays fair.</p></div>
+    <div class="why-card" data-d="160"><div class="why-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><path d="M15 8h3v3"/></svg></div><div class="why-h">Earn as you go</div><p class="why-p">The more tasks you complete, the more you earn. Push past 95% and you start making more than you paid in.</p></div>
+    <div class="why-card" data-d="240"><div class="why-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="10" r="2.4"/><path d="M16 14.6c2.2.2 3.8 1.6 4.5 4.4"/></svg></div><div class="why-h">Squad accountability</div><p class="why-p">Add friends and family. Compete on leaderboards. Fun pressure that actually works.</p></div>
+    <div class="why-card" data-d="320"><div class="why-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></div><div class="why-h">Goals that matter</div><p class="why-p">Sleep, fitness, water, mindfulness. Tasks are tailored to your specific goals — not generic templates.</p></div>
+    <div class="why-card" data-d="400"><div class="why-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></div><div class="why-h">Real cash rewards</div><p class="why-p">PayPal cash, gift cards, gym passes, groceries. Points convert to things you actually want.</p></div>
   </div>
 </section>
 
@@ -551,10 +564,10 @@ footer {
   <h2>Stop wasting your <span class="em">potential.</span></h2>
   <p class="cta-p">Join the waitlist. Be first in line when Deric launches.</p>
   <form action="https://formspree.io/f/mgoldkra" method="POST" class="form-wrap" id="waitlist-form">    
-    <input class="form-in" type="email" name="email" placeholder="your@email.com" id="email-in" required>
+    <input class="form-in" type="email" name="email" placeholder="your@email.com" id="email-in" autocomplete="email" aria-label="Your email" required>
     <button type="submit" class="btn-fill">I'm In</button>
   </form>
-  <p class="form-note">Free to join. App will go live soon.</p>
+  <p class="form-note">Free to join. We'll email you when Deric launches.</p>
   <p style="font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem;">By joining you agree to our <a href="/privacy" style="color: var(--accent);">Privacy Policy</a>. Unsubscribe anytime.</p>
 </section>
 
@@ -570,13 +583,6 @@ footer {
   <p class="foot-copy">&copy; 2026 Deric. Built for people who actually want to change.</p>
   <p class="foot-credit">Site crafted in Melbourne by <a href="https://dropix.com.au/?utm_source=getderic.com&amp;utm_medium=referral&amp;utm_campaign=client_credit" title="Dropix: websites for local businesses">Dropix</a></p>
 </footer>
-
-<!-- ─── COOKIE BANNER ─── -->
-<div id="cookie-banner" class="hidden">
-  <p>This site uses cookies to improve your experience.</p>
-  <button onclick="acceptCookies()">Accept</button>
-  <button class="cookie-decline" onclick="declineCookies()">Decline</button>
-</div>
 
 <script>
 /* ── SLIDER ── */
@@ -641,7 +647,7 @@ document.getElementById('waitlist-form').addEventListener('submit', function(e) 
   }).then(() => {
     document.getElementById('email-in').value = '';
     confetti();
-    toast("🎉 You're on the list!");
+    toast("You're on the list!");
   }).catch(() => {
     toast("Something went wrong. Try again.");
   });
@@ -696,11 +702,8 @@ function declineCookies() {
   localStorage.setItem('cookie-consent', 'declined');
   document.getElementById('cookie-banner').classList.add('hidden');
 }
-(function() {
-  if (!localStorage.getItem('cookie-consent')) {
-    document.getElementById('cookie-banner').classList.remove('hidden');
-  }
-})();
+
 </script>
+<script src="/fx.js?v=2" defer></script>
 </body>
 </html>

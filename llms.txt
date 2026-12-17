@@ -1,0 +1,21 @@
+# Deric
+
+> Deric is a self-improvement app, still in development, that pays you back for following through on your goals. The website getderic.com is a waitlist: the app is not live yet.
+
+## How it will work
+- Pick a monthly subscription from $5 to $100. That is your commitment.
+- Get daily tasks built around your goals: fitness, sleep, water, mindfulness.
+- Prove each task with a photo or video. AI checks it.
+- Complete 100% of your tasks to earn up to 2x your subscription back. Partial completion earns some back; the biggest rewards are for near-perfect and perfect months.
+- Rewards are planned as PayPal cash, gift cards, gym passes and grocery credits.
+- The full rules are in the Terms of Service.
+
+## Status
+- In development. Joining the waitlist is free.
+
+## Pages
+- [Home](https://getderic.com/): what Deric is, the money slider, the waitlist
+- [How it works](https://getderic.com/how-it-works): the steps and the payout maths
+- [FAQ](https://getderic.com/faq): costs, proof, payouts, launch
+- [Privacy Policy](https://getderic.com/privacy)
+- [Terms of Service](https://getderic.com/terms)
